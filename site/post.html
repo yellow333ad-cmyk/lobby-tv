@@ -90,7 +90,9 @@
   .row { flex: 1; max-height: 74px; }
   .row .bar { margin: 16px 0; }
   .row .car { flex: none; width: 150px; font-size: 38px; line-height: 1; }
-  .row .count { font-size: 38px; line-height: 1; }
+  .row .count { min-width: 66px; font-size: 38px; line-height: 1; }
+  /* Наградата за места 4–10 (от декември 2026) — на същия ред, преди броя */
+  .row .rp { flex: none; margin-right: 26px; font-weight: 900; font-size: 21px; letter-spacing: .02em; text-transform: uppercase; color: var(--yellow); }
   .row.ghost .pos, .row.ghost .bar { opacity: .6; }
   .row.ghost .car { opacity: .42; }
   .rows .more { flex: none; height: 78px; padding-top: 14px; display: flex; align-items: center; justify-content: center; gap: 12px; border-top: 1px solid rgba(255,255,255,.12); font-weight: 800; font-size: 26px; white-space: nowrap; }
@@ -157,9 +159,12 @@
   </footer>
 </div>
 <script>
-  // Наградите за месеца (1-во, 2-ро, 3-то място)
+  // Наградите за месеца по място — същите като на телевизора (site/index.html). От декември 2026: топ 10.
   // Кратко: шофьорите знаят, че „първи“ значи първи в зоната (пълният текст е на плаката с наградите)
-  const PRIZES = ['Супер поръчка + 10× първи', 'Супер поръчка + 5× първи', 'Супер поръчка'];
+  const PRIZES_OLD = ['Супер поръчка + 10× първи', 'Супер поръчка + 5× първи', 'Супер поръчка'];
+  const PRIZES_DEC26 = ['Супер поръчка + 15× първи', 'Супер поръчка + 10× първи', 'Супер поръчка + 5× първи',
+    'Супер поръчка', 'Супер поръчка', '5× първи', '5× първи', '5× първи', '5× първи', '5× първи'];
+  let PRIZES = PRIZES_OLD;
   const MONTHS = ['януари', 'февруари', 'март', 'април', 'май', 'юни', 'юли', 'август', 'септември', 'октомври', 'ноември', 'декември'];
   const params = new URLSearchParams(location.search);
   const N = 10; // колко места показва постът
@@ -174,6 +179,7 @@
   const CROWN = '<svg class="crown" viewBox="0 0 92 60" aria-hidden="true"><path d="M6 52 2 12l24 18L46 2l20 28 24-18-4 40z" fill="currentColor"/><rect x="6" y="52" width="80" height="8" rx="3" fill="currentColor"/></svg>';
 
   function render(m) {
+    PRIZES = m.month >= '2026-12' ? PRIZES_DEC26 : PRIZES_OLD;
     const mi = +m.month.slice(5, 7) - 1;
     const top = m.top || [];
     // Месецът е започнал тази седмица — няма с какво да сравним, затова без движения
@@ -230,7 +236,7 @@
     $('rows').innerHTML = filled.map(p => `<li class="r row${p === star ? ' star' : ''}">
         ${pos(p.rank)}
         <div class="who"><div class="line"><span class="car num">${carHtml(p.car)}</span>${move(p)}</div></div>
-        <span class="count num">${p.reviews}</span>${flag(p)}
+        ${PRIZES[p.rank - 1] ? `<span class="rp">${esc(PRIZES[p.rank - 1])}</span>` : ''}<span class="count num">${p.reviews}</span>${flag(p)}
       </li>`).join('') + (free > 0 && !m.final
         ? Array.from({ length: free }, (_, i) => `<li class="r row ghost">${pos(N - free + i + 1)}<span class="car num">—</span></li>`).join('')
           + `<li class="more"><b>${free} ${free === 1 ? 'свободно място' : 'свободни места'}</b> в топ ${N} — 1 отзив и си вътре</li>` : '');

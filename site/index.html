@@ -77,6 +77,8 @@
   .p1 .car.mo { top: calc(50% - .5em - 21px); }
   .prize { overflow: hidden; left: 0; top: calc(50% + 21px); font-weight: 900; font-size: 27px; letter-spacing: .02em; text-transform: uppercase; color: var(--yellow); }
   .p1 .prize { top: calc(50% + 35px); }
+  /* Места 4–10 (от декември 2026): наградата е на същия ред, вдясно преди броя */
+  .slot:not(.t) .prize { left: auto; right: 118px; top: calc(50% - .5em); font-size: 24px; }
   .slot .car.inv { font-weight: 800; font-size: 28px; letter-spacing: .05em; text-transform: uppercase; color: var(--yellow); }
   .slot.t .car.inv { font-size: 32px; }
   .car.none .fl { opacity: .42; }
@@ -299,7 +301,7 @@
       <ol class="steps">
         <li style="--k:0"><div class="pos disp"><span>1</span></div><i class="bar"></i><div class="st"><b>Покажи QR кода</b><span>на стикера Rate and Win</span></div></li>
         <li style="--k:1"><div class="pos disp"><span>2</span></div><i class="bar"></i><div class="st"><b>Клиентът оставя отзив</b><span>в Google и получава промокод</span></div></li>
-        <li class="win" style="--k:2"><div class="pos disp"><span>3</span></div><i class="bar"></i><div class="st"><b>+1 за теб в класацията</b><span>топ 3 на месеца печелят награди</span></div></li>
+        <li class="win" style="--k:2"><div class="pos disp"><span>3</span></div><i class="bar"></i><div class="st"><b>+1 за теб в класацията</b><span id="how-prize">топ 3 на месеца печелят награди</span></div></li>
       </ol>
     </div>
     <div class="side">
@@ -371,8 +373,12 @@
   const TODAY = params.get('today');                            // друг „днес“ за преглед: ?today=2026-11-12
   const DATA_URL = params.get('data') || 'data/leaderboard.json';
   const CHAMP_DAYS = 3;                                         // първите дни на месеца: „Шампионите на <миналия месец>“
-  // Наградите за месеца (1-во, 2-ро, 3-то място) — същите като в поста
-  const PRIZES = ['Супер поръчка + 10× първи', 'Супер поръчка + 5× първи', 'Супер поръчка'];
+  // Наградите за месеца по място — същите като в поста и в scripts/make-prize-table.mjs. От декември 2026: топ 10.
+  const PRIZES_OLD = ['Супер поръчка + 10× първи', 'Супер поръчка + 5× първи', 'Супер поръчка'];
+  const PRIZES_DEC26 = ['Супер поръчка + 15× първи', 'Супер поръчка + 10× първи', 'Супер поръчка + 5× първи',
+    'Супер поръчка', 'Супер поръчка', '5× първи', '5× първи', '5× първи', '5× първи', '5× първи'];
+  const prizesFor = ym => (ym >= '2026-12' ? PRIZES_DEC26 : PRIZES_OLD);
+  let PRIZES = PRIZES_OLD;
   const N = 10;
   const EMPTY_WEEK = 6;                                         // секунди за седмицата, докато още няма нито един отзив
 
@@ -449,20 +455,23 @@
     const moved = !champs && !live.firstWeek && mtop.some(p => p.weekStartRank != null);
     const manyNew = moved && mtop.filter(p => p.weekStartRank == null).length > mtop.length / 2;
     const left2 = dim - dom + 1;
+    PRIZES = prizesFor(champs ? lm.month : ym);
+    const topN = `Топ ${PRIZES.length}`;
+    $('how-prize').textContent = `топ ${prizesFor(ym).length} на месеца печелят награди`;
     if (champs) {
       const li = +lm.month.slice(5, 7) - 1;
       $('lap-m').innerHTML = '<b>Финал</b>';
       $('pill-m').innerHTML = '<b>Финал</b> на месеца';
       $('kick-m').textContent = 'Шампионите на';
       $('h1-m').textContent = MONTHS[li];
-      $('sub-m').textContent = 'Наградите са за топ 3';
+      $('sub-m').textContent = `Наградите са за ${topN.toLowerCase()}`;
       $('note-1').textContent = `${cap(MONTHS[mi])} започна от 0`;
     } else {
       $('lap-m').innerHTML = `Ден <b>${dom}</b>/${dim}`;
       $('pill-m').innerHTML = left2 === 1 ? '<b>Последен ден</b> до наградите' : `Остават <b>${left2} дни</b> до наградите`;
       $('kick-m').textContent = 'Класация за';
       $('h1-m').textContent = MONTHS[mi];
-      $('sub-m').textContent = 'Топ 3 печелят награди';
+      $('sub-m').textContent = `${topN} печелят награди`;
     }
 
     // Звездата на седмицата = първият в седмичната класация; в понеделник сутрин — звездата на миналата седмица
@@ -506,7 +515,7 @@
       const isStar = star && star.now && p && p.car === star.car;
       return `<div class="slot${i < 3 ? ' t' : ''}${i === 0 ? ' p1' : ''}${isStar ? ' star' : ''}" style="--i:${i}" data-wk="${w ? 1 : 0}" data-mo="${p ? 1 : 0}">
         <div class="pos disp"><span>${i + 1}</span></div><i class="bar"></i>
-        <div class="body">${cell(w, i, wtop, false)}${cell(p, i, mtop, true)}${i < 3 ? `<span class="prize mo"><span class="fl">${esc(PRIZES[i])}</span></span>` : ''}</div>
+        <div class="body">${cell(w, i, wtop, false)}${cell(p, i, mtop, true)}${PRIZES[i] && (p || i < 3) ? `<span class="prize mo"><span class="fl">${esc(PRIZES[i])}</span></span>` : ''}</div>
         ${isStar ? `<i class="wash"></i><span class="flagclip"><i class="flag">${STAR}</i></span>` : ''}
       </div>`;
     }).join('');
