@@ -1,0 +1,39 @@
+name: PC-то на Камен отговаря ли
+
+# Резервна защита (30.11.2026): PC-то на Камен всеки час от 07:40 до 22:40 пуска update.yml (задачата
+# \Yellow\lobby-tv-refresh). Ако от над 150 минути няма такова пускане, PC-то е изключено, рестартирано без вход или
+# без интернет: отваряме задача (issue) към собственика, за да дойде известие. Щом PC-то пак пусне робота, задачата се затваря.
+# Само чете пусканията и пише в issues на това repo; нищо не пуска и не пипа PC-то.
+on:
+  schedule:
+    - cron: '50 5-20 * * *' # всеки час в :50 UTC, проверката важи само между 09:00 и 22:59 софийско време
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Проверка
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          hour=$(TZ=Europe/Sofia date +%H)
+          last=$(gh run list -R "$REPO" --workflow update.yml --event workflow_dispatch -L 1 --json createdAt -q '.[0].createdAt')
+          age=$(( ( $(date +%s) - $(date -d "${last:-1970-01-01T00:00:00Z}" +%s) ) / 60 ))
+          title="PC-то на Камен не отговаря"
+          open=$(gh issue list -R "$REPO" --state open --search "\"$title\" in:title" --json number -q '.[0].number')
+          echo "час $hour, последно пускане от PC-то $last (преди $age мин.), отворена задача: ${open:-няма}"
+          if [ "$age" -gt 150 ] && [ "$((10#$hour))" -ge 9 ] && [ "$((10#$hour))" -le 22 ]; then
+            if [ -z "$open" ]; then
+              since=$(TZ=Europe/Sofia date -d "$last" '+%d.%m %H:%M')
+              gh issue create -R "$REPO" --assignee "$OWNER" --title "$title" --body "От $since PC-то не е обновило класацията на телевизорите (над $age минути). Вероятно е изключено, рестартирано без вход в Windows или без интернет. Метрики и рутините там също не вървят. Какво да се направи: влез в PC-то (AnyDesk) с потребителя на Камен; задачите тръгват сами при вход. Тази задача се затваря сама, щом PC-то пак тръгне."
+            fi
+          elif [ -n "$open" ] && [ "$age" -le 150 ]; then
+            gh issue close "$open" -R "$REPO" --comment "PC-то пак работи: последно пускане $last."
+          fi
