@@ -277,7 +277,8 @@
   /* Слаб телевизор (или ?motion=0): без движение — всичко стои в крайния си вид */
   .lite .scene *, .lite .scene *::before { animation: none !important; }
   .lite #wipe { display: none; }
-  @media (prefers-reduced-motion: reduce) { .scene *, .scene *::before { animation: none !important; } #wipe { display: none; } }
+  /* Без @media (prefers-reduced-motion): телевизорите с Android често са с изключени системни анимации и иначе
+     страницата стоеше без движение. Тази страница е само за телевизорите; без движение = ?motion=0. */
 </style>
 </head>
 <body>
@@ -396,9 +397,11 @@
   const DOWN = '<svg viewBox="0 0 18 16" aria-hidden="true"><path d="M9 16 18 0H0z" fill="currentColor"/></svg>';
   const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1l3.2 7.1 7.8.8-5.8 5.2 1.7 7.6L12 17.8 5.1 21.7l1.7-7.6L1 8.9l7.8-.8z"/></svg>';
 
-  // Без движение: ?motion=0, или телевизорът се е оказал слаб (виж measureFps)
+  // Без движение: ?motion=0, или телевизорът насича днес (виж measureFps). Слабото се помни само до края на деня:
+  // на следващия ден опитваме пак с движение (досега веднъж слаб телевизор оставаше без анимации завинаги).
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
-  let lite = params.get('motion') === '0' || (params.get('motion') !== '1' && Number(store.get('lowfps')) >= 2);
+  const dayKey = () => new Date().toLocaleDateString('en-CA');
+  let lite = params.get('motion') === '0' || (params.get('motion') !== '1' && store.get('liteDay') === dayKey());
   document.documentElement.classList.toggle('lite', lite);
 
   // ---------------- Данни ----------------
@@ -613,14 +616,15 @@
     setTimeout(() => w.classList.remove('go'), 1100);
   }
 
-  // Слаб телевизор? Броим кадрите в първите секунди на класацията; два поредни слаби пъти → без движение.
+  // Слаб телевизор? Броим кадрите в първите секунди на класацията; три поредни пъти под 15 кадъра/сек → без движение до края на деня.
   function measureFps() {
     if (lite || params.get('motion') === '1') return;
     let n = 0; const t0 = performance.now();
     const f = () => { n++; if (performance.now() - t0 < 3000) requestAnimationFrame(f); else {
-      const low = n / 3 < 20;
-      store.set('lowfps', low ? String(Number(store.get('lowfps') || 0) + 1) : '0');
-      if (low && Number(store.get('lowfps')) >= 2) { lite = true; document.documentElement.classList.add('lite'); }
+      const low = n / 3 < 15;
+      const streak = low ? Number(store.get('lowfpsStreak') || 0) + 1 : 0;
+      store.set('lowfpsStreak', String(streak));
+      if (streak >= 3) { store.set('liteDay', dayKey()); store.set('lowfpsStreak', '0'); lite = true; document.documentElement.classList.add('lite'); }
     } };
     requestAnimationFrame(f);
   }
@@ -629,6 +633,8 @@
 
   // Слайдовете един след друг; before() се вика в началото на последната завеса (клипът тръгва под нея)
   async function runShow(before) {
+    // Нов ден без презареждане: пак с движение
+    if (lite && params.get('motion') !== '0' && store.get('liteDay') !== dayKey()) { lite = false; document.documentElement.classList.remove('lite'); }
     render();
     wipe(); await sleep(lite ? 0 : 500);
     if (HOW) {
