@@ -54,6 +54,7 @@
 - Данните: `monthPost` в `site/data/leaderboard.json` (смята ги роботът).
 - Дизайнът: `site/post.html`; преглед: `scripts/render-post.sh out.png [demo-data/….json]`.
 - Ръчно: `scripts/make-post.sh` → `posts/<дата>/post.png` и `post.pdf`.
+- На всяка система (и на Windows, PC-то на Камен): `python scripts/make_post.py` прави същото (нужни git, gh, Google Chrome и Pillow).
 
 Наградите са **месечни**: на телевизора се виждат само в класацията на месеца, никога до седмичната.
 
