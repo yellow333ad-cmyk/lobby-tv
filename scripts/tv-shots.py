@@ -10,7 +10,14 @@ import os, subprocess, sys, tempfile, socket, time, re
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw
 
-CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+def _chrome():
+    """Chrome на Mac или Windows (PC-то на Камен); по избор CHROME=<път>."""
+    cands = [os.environ.get('CHROME', ''), '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome']
+    cands += [os.path.join(os.environ[v], 'Google', 'Chrome', 'Application', 'chrome.exe')
+              for v in ('PROGRAMFILES', 'PROGRAMFILES(X86)', 'LOCALAPPDATA') if os.environ.get(v)]
+    return next((c for c in cands if c and os.path.isfile(c)), cands[1])
+
+CHROME = _chrome()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8765
 
@@ -29,7 +36,7 @@ def shot(args):
     png = os.path.join(out, name + '.png')
     with tempfile.TemporaryDirectory() as prof:
         base = [CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', f'--user-data-dir={prof}', '--window-size=1920,1080', '--virtual-time-budget=6000']
-        dom = subprocess.run(base + ['--dump-dom', url], capture_output=True, text=True).stdout
+        dom = subprocess.run(base + ['--dump-dom', url], capture_output=True, text=True, encoding='utf-8', errors='replace').stdout
         subprocess.run(base + [f'--screenshot={png}', url], capture_output=True)
     ready = re.search(r'data-ready="([^"]*)"', dom)
     err = re.search(r'data-err="([^"]*)"', dom)
