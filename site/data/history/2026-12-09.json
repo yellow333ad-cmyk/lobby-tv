@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-09T11:40:57.573Z",
+  "updatedAt": "2026-12-09T12:41:05.158Z",
   "week": {
     "from": "2026-12-07",
     "to": "2026-12-13",
-    "total": 56,
+    "total": 62,
     "top": [
       {
         "car": "#2540",
-        "reviews": 21
+        "reviews": 24
       },
       {
         "car": "#2511",
-        "reviews": 16
+        "reviews": 17
       },
       {
         "car": "#2510",
-        "reviews": 8
+        "reviews": 9
       },
       {
         "car": "#2043",
@@ -135,36 +135,36 @@
   "monthLive": {
     "month": "2026-12",
     "firstWeek": false,
-    "total": 135,
+    "total": 141,
     "drivers": 14,
     "top": [
       {
         "car": "#2540",
-        "reviews": 58,
+        "reviews": 61,
         "rank": 1,
         "weekStartRank": 1,
-        "gain": 22
+        "gain": 25
       },
       {
         "car": "#0200",
-        "reviews": 20,
+        "reviews": 21,
         "rank": 2,
         "weekStartRank": 2,
-        "gain": 1
+        "gain": 2
       },
       {
         "car": "#2510",
-        "reviews": 19,
+        "reviews": 20,
         "rank": 3,
         "weekStartRank": 3,
-        "gain": 8
+        "gain": 9
       },
       {
         "car": "#2511",
-        "reviews": 19,
+        "reviews": 20,
         "rank": 4,
         "weekStartRank": 4,
-        "gain": 15
+        "gain": 16
       },
       {
         "car": "#2502",
@@ -212,19 +212,19 @@
   },
   "thisMonth": {
     "month": "2026-12",
-    "total": 133,
+    "total": 139,
     "top": [
       {
         "car": "#2540",
-        "reviews": 58
+        "reviews": 61
       },
       {
         "car": "#0200",
-        "reviews": 20
+        "reviews": 21
       },
       {
         "car": "#2511",
-        "reviews": 19
+        "reviews": 20
       },
       {
         "car": "#2510",
