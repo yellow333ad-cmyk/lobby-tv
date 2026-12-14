@@ -1,13 +1,17 @@
 {
-  "updatedAt": "2026-12-14T11:40:42.807Z",
+  "updatedAt": "2026-12-14T12:41:03.087Z",
   "week": {
     "from": "2026-12-14",
     "to": "2026-12-20",
-    "total": 15,
+    "total": 18,
     "top": [
       {
         "car": "#0200",
         "reviews": 14
+      },
+      {
+        "car": "#2502",
+        "reviews": 1
       }
     ]
   },
@@ -115,43 +119,43 @@
   "monthLive": {
     "month": "2026-12",
     "firstWeek": false,
-    "total": 303,
-    "drivers": 23,
+    "total": 306,
+    "drivers": 24,
     "top": [
       {
         "car": "#2540",
-        "reviews": 104,
+        "reviews": 100,
         "rank": 1,
         "weekStartRank": 1,
-        "gain": -6
+        "gain": -10
       },
       {
         "car": "#0200",
-        "reviews": 49,
+        "reviews": 54,
         "rank": 2,
         "weekStartRank": 3,
-        "gain": 27
+        "gain": 32
       },
       {
         "car": "#2510",
-        "reviews": 27,
+        "reviews": 26,
         "rank": 3,
         "weekStartRank": 2,
-        "gain": -1
+        "gain": -2
       },
       {
         "car": "#2511",
-        "reviews": 20,
+        "reviews": 19,
         "rank": 4,
         "weekStartRank": 4,
-        "gain": -1
+        "gain": -2
       },
       {
         "car": "#2502",
-        "reviews": 12,
+        "reviews": 13,
         "rank": 5,
         "weekStartRank": 5,
-        "gain": -1
+        "gain": 0
       },
       {
         "car": "#0046",
@@ -192,27 +196,27 @@
   },
   "thisMonth": {
     "month": "2026-12",
-    "total": 301,
+    "total": 304,
     "top": [
       {
         "car": "#2540",
-        "reviews": 104
+        "reviews": 100
       },
       {
         "car": "#0200",
-        "reviews": 49
+        "reviews": 55
       },
       {
         "car": "#2510",
-        "reviews": 25
+        "reviews": 24
       },
       {
         "car": "#2511",
-        "reviews": 20
+        "reviews": 19
       },
       {
         "car": "#2502",
-        "reviews": 12
+        "reviews": 13
       },
       {
         "car": "#0046",
