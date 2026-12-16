@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T06:41:14.919Z",
+  "updatedAt": "2026-12-16T07:40:47.034Z",
   "week": {
     "from": "2026-12-14",
     "to": "2026-12-20",
@@ -7,11 +7,11 @@
     "top": [
       {
         "car": "#0200",
-        "reviews": 33
+        "reviews": 32
       },
       {
         "car": "#2540",
-        "reviews": 4
+        "reviews": 5
       },
       {
         "car": "#2502",
@@ -128,21 +128,21 @@
     "month": "2026-12",
     "firstWeek": false,
     "total": 345,
-    "drivers": 26,
+    "drivers": 27,
     "top": [
       {
         "car": "#2540",
-        "reviews": 101,
+        "reviews": 102,
         "rank": 1,
         "weekStartRank": 1,
-        "gain": -9
+        "gain": -8
       },
       {
         "car": "#0200",
-        "reviews": 75,
+        "reviews": 74,
         "rank": 2,
         "weekStartRank": 3,
-        "gain": 53
+        "gain": 52
       },
       {
         "car": "#2510",
@@ -180,24 +180,24 @@
         "gain": 1
       },
       {
-        "car": "#0403",
+        "car": "#0323",
         "reviews": 1,
         "rank": 8,
+        "weekStartRank": null,
+        "gain": 1
+      },
+      {
+        "car": "#0403",
+        "reviews": 1,
+        "rank": 9,
         "weekStartRank": 7,
         "gain": 0
       },
       {
         "car": "#0411",
         "reviews": 1,
-        "rank": 9,
-        "weekStartRank": 8,
-        "gain": 0
-      },
-      {
-        "car": "#1754",
-        "reviews": 1,
         "rank": 10,
-        "weekStartRank": 9,
+        "weekStartRank": 8,
         "gain": 0
       }
     ]
@@ -212,7 +212,7 @@
       },
       {
         "car": "#0200",
-        "reviews": 75
+        "reviews": 74
       },
       {
         "car": "#2510",
@@ -235,15 +235,15 @@
         "reviews": 1
       },
       {
+        "car": "#0323",
+        "reviews": 1
+      },
+      {
         "car": "#0403",
         "reviews": 1
       },
       {
         "car": "#0411",
-        "reviews": 1
-      },
-      {
-        "car": "#1754",
         "reviews": 1
       }
     ]
