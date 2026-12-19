@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T14:41:03.609Z",
+  "updatedAt": "2026-12-19T15:31:51.958Z",
   "week": {
     "from": "2026-12-14",
     "to": "2026-12-20",
@@ -7,11 +7,11 @@
     "top": [
       {
         "car": "#0200",
-        "reviews": 73
+        "reviews": 72
       },
       {
         "car": "#2540",
-        "reviews": 35
+        "reviews": 36
       },
       {
         "car": "#2530",
@@ -156,17 +156,17 @@
     "top": [
       {
         "car": "#2540",
-        "reviews": 136,
+        "reviews": 138,
         "rank": 1,
         "weekStartRank": 1,
-        "gain": 26
+        "gain": 28
       },
       {
         "car": "#0200",
-        "reviews": 108,
+        "reviews": 107,
         "rank": 2,
         "weekStartRank": 3,
-        "gain": 86
+        "gain": 85
       },
       {
         "car": "#2510",
@@ -232,11 +232,11 @@
     "top": [
       {
         "car": "#2540",
-        "reviews": 137
+        "reviews": 138
       },
       {
         "car": "#0200",
-        "reviews": 108
+        "reviews": 107
       },
       {
         "car": "#2510",
