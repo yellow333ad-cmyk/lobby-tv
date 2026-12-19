@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-19T09:41:14.900Z",
+  "updatedAt": "2026-12-19T10:12:40.143Z",
   "week": {
     "from": "2026-12-14",
     "to": "2026-12-20",
-    "total": 176,
+    "total": 177,
     "top": [
       {
         "car": "#0200",
@@ -151,7 +151,7 @@
   "monthLive": {
     "month": "2026-12",
     "firstWeek": false,
-    "total": 464,
+    "total": 465,
     "drivers": 33,
     "top": [
       {
@@ -228,7 +228,7 @@
   },
   "thisMonth": {
     "month": "2026-12",
-    "total": 462,
+    "total": 463,
     "top": [
       {
         "car": "#2540",
