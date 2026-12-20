@@ -1,68 +1,27 @@
 {
-  "updatedAt": "2026-12-20T20:41:08.176Z",
+  "updatedAt": "2026-12-20T23:44:08.756Z",
   "week": {
+    "from": "2026-12-21",
+    "to": "2026-12-27",
+    "total": 0,
+    "top": []
+  },
+  "lastWeek": {
     "from": "2026-12-14",
     "to": "2026-12-20",
-    "total": 211,
+    "total": 213,
     "top": [
       {
         "car": "#0200",
-        "reviews": 75
+        "reviews": 76
       },
       {
         "car": "#2540",
-        "reviews": 48
+        "reviews": 49
       },
       {
         "car": "#2530",
         "reviews": 25
-      },
-      {
-        "car": "#2510",
-        "reviews": 14
-      },
-      {
-        "car": "#2502",
-        "reviews": 7
-      },
-      {
-        "car": "#2009",
-        "reviews": 2
-      },
-      {
-        "car": "#0154",
-        "reviews": 1
-      },
-      {
-        "car": "#0246",
-        "reviews": 1
-      },
-      {
-        "car": "#0278",
-        "reviews": 1
-      },
-      {
-        "car": "#0323",
-        "reviews": 1
-      }
-    ]
-  },
-  "lastWeek": {
-    "from": "2026-12-07",
-    "to": "2026-12-13",
-    "total": 209,
-    "top": [
-      {
-        "car": "#2540",
-        "reviews": 72
-      },
-      {
-        "car": "#2511",
-        "reviews": 17
-      },
-      {
-        "car": "#2510",
-        "reviews": 16
       }
     ]
   },
@@ -70,88 +29,88 @@
     "month": "2026-12",
     "final": false,
     "from": "2026-12-01",
-    "to": "2026-12-13",
-    "daysLeft": 18,
-    "total": 288,
-    "weekGain": 209,
-    "drivers": 22,
+    "to": "2026-12-20",
+    "daysLeft": 11,
+    "total": 501,
+    "weekGain": 213,
+    "drivers": 35,
     "top": [
       {
         "car": "#2540",
-        "reviews": 110,
+        "reviews": 152,
         "rank": 1,
         "prevRank": 1,
-        "gain": 74
-      },
-      {
-        "car": "#2510",
-        "reviews": 28,
-        "rank": 2,
-        "prevRank": 3,
-        "gain": 17
+        "gain": 42
       },
       {
         "car": "#0200",
-        "reviews": 22,
-        "rank": 3,
-        "prevRank": 2,
-        "gain": 3
+        "reviews": 108,
+        "rank": 2,
+        "prevRank": 3,
+        "gain": 86
       },
       {
-        "car": "#2511",
-        "reviews": 21,
+        "car": "#2510",
+        "reviews": 41,
+        "rank": 3,
+        "prevRank": 2,
+        "gain": 13
+      },
+      {
+        "car": "#2530",
+        "reviews": 30,
         "rank": 4,
-        "prevRank": 4,
-        "gain": 17
+        "prevRank": null,
+        "gain": 30
       },
       {
         "car": "#2502",
-        "reviews": 13,
+        "reviews": 19,
         "rank": 5,
         "prevRank": 5,
-        "gain": 11
+        "gain": 6
+      },
+      {
+        "car": "#2511",
+        "reviews": 18,
+        "rank": 6,
+        "prevRank": 4,
+        "gain": -3
+      },
+      {
+        "car": "#0246",
+        "reviews": 2,
+        "rank": 7,
+        "prevRank": null,
+        "gain": 2
+      },
+      {
+        "car": "#2009",
+        "reviews": 2,
+        "rank": 8,
+        "prevRank": null,
+        "gain": 2
+      },
+      {
+        "car": "#2559",
+        "reviews": 2,
+        "rank": 9,
+        "prevRank": 20,
+        "gain": 1
       },
       {
         "car": "#0046",
         "reviews": 1,
-        "rank": 6,
-        "prevRank": null,
-        "gain": 1
-      },
-      {
-        "car": "#0403",
-        "reviews": 1,
-        "rank": 7,
-        "prevRank": null,
-        "gain": 1
-      },
-      {
-        "car": "#0411",
-        "reviews": 1,
-        "rank": 8,
-        "prevRank": null,
-        "gain": 1
-      },
-      {
-        "car": "#1754",
-        "reviews": 1,
-        "rank": 9,
+        "rank": 10,
         "prevRank": 6,
         "gain": 0
-      },
-      {
-        "car": "#1766",
-        "reviews": 1,
-        "rank": 10,
-        "prevRank": null,
-        "gain": 1
       }
     ]
   },
   "monthLive": {
     "month": "2026-12",
     "firstWeek": false,
-    "total": 499,
+    "total": 501,
     "drivers": 35,
     "top": [
       {
@@ -159,76 +118,76 @@
         "reviews": 151,
         "rank": 1,
         "weekStartRank": 1,
-        "gain": 41
+        "gain": -1
       },
       {
         "car": "#0200",
         "reviews": 108,
         "rank": 2,
-        "weekStartRank": 3,
-        "gain": 86
+        "weekStartRank": 2,
+        "gain": 0
       },
       {
         "car": "#2510",
-        "reviews": 41,
+        "reviews": 42,
         "rank": 3,
-        "weekStartRank": 2,
-        "gain": 13
+        "weekStartRank": 3,
+        "gain": 1
       },
       {
         "car": "#2530",
         "reviews": 30,
         "rank": 4,
-        "weekStartRank": null,
-        "gain": 30
+        "weekStartRank": 4,
+        "gain": 0
       },
       {
         "car": "#2502",
         "reviews": 19,
         "rank": 5,
         "weekStartRank": 5,
-        "gain": 6
+        "gain": 0
       },
       {
         "car": "#2511",
         "reviews": 18,
         "rank": 6,
-        "weekStartRank": 4,
-        "gain": -3
+        "weekStartRank": 6,
+        "gain": 0
       },
       {
         "car": "#0246",
         "reviews": 2,
         "rank": 7,
-        "weekStartRank": null,
-        "gain": 2
+        "weekStartRank": 7,
+        "gain": 0
       },
       {
         "car": "#2009",
         "reviews": 2,
         "rank": 8,
-        "weekStartRank": null,
-        "gain": 2
+        "weekStartRank": 8,
+        "gain": 0
       },
       {
         "car": "#2559",
         "reviews": 2,
         "rank": 9,
-        "weekStartRank": 20,
-        "gain": 1
+        "weekStartRank": 9,
+        "gain": 0
       },
       {
         "car": "#0046",
         "reviews": 1,
         "rank": 10,
-        "weekStartRank": 6,
+        "weekStartRank": 10,
         "gain": 0
       }
     ]
   },
   "thisMonth": {
     "month": "2026-12",
-    "total": 497,
+    "total": 499,
     "top": [
       {
         "car": "#2540",
@@ -240,7 +199,7 @@
       },
       {
         "car": "#2510",
-        "reviews": 38
+        "reviews": 39
       },
       {
         "car": "#2530",
