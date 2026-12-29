@@ -1,7 +1,8 @@
 // Влиза в Ratestar, взима класацията по Google отзиви за текущата седмица (понеделник 00:00 → сега,
 // + победителите от миналата) и я записва в site/data/leaderboard.json + дневен архив в site/data/history/.
 import { chromium } from 'playwright';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mergesFor, rank } from './ranking.mjs';
 
 const BASE = 'https://www.ratestar.io';
 const TOP_N = 10;
@@ -62,6 +63,17 @@ const live = {
   now: { start: sofiaMidnight(liveStart), end: new Date() },
   weekStart: monday > liveStart ? { start: sofiaMidnight(liveStart), end: sofiaMidnight(monday) } : null,
 };
+
+// Кой период покрива всяка класация (за обединените коли; дни по софийско време, включително)
+const lastMonthEnd = addDays(liveStart, -1);
+const periods = {
+  week: [weeks.week.from, today], lastWeek: [weeks.lastWeek.from, weeks.lastWeek.to],
+  postNow: [postStart, post.to], postPrev: [postStart, addDays(prevMonday, -1)],
+  liveNow: [liveStart, today], liveWeekStart: [liveStart, addDays(monday, -1)],
+  thisMonth: [liveStart, today], lastMonth: [`${lastMonthEnd.slice(0, 7)}-01`, lastMonthEnd],
+};
+const mergeRules = JSON.parse(await readFile('merged-cars.json', 'utf8'));
+const merges = Object.fromEntries(Object.entries(periods).map(([k, [from, to]]) => [k, mergesFor(mergeRules, from, to)]));
 
 const browser = await chromium.launch();
 let raw;
@@ -153,19 +165,11 @@ if (Object.keys(raw.cards).length < 10) {
   throw new Error(`Намерени са само ${Object.keys(raw.cards).length} карти — вероятно Ratestar е сменил структурата.`);
 }
 
-// При равен брой отзиви по-малкият номер е по-напред — както в таблото на Ratestar.
-function top(key, n) {
-  const { total, perCard } = raw.boards[key];
-  return {
-    total,
-    top: perCard
-      .filter(r => r.count > 0 && raw.cards[r.cardId] != null)
-      .map(r => ({ number: raw.cards[r.cardId], reviews: r.count }))
-      .sort((a, b) => b.reviews - a.reviews || a.number - b.number)
-      .slice(0, n)
-      .map(r => ({ car: '#' + String(r.number).padStart(4, '0'), reviews: r.reviews })),
-  };
-}
+// Отзивите по коли за една класация (с обединените коли, виж merged-cars.json)
+const counts = key => raw.boards[key].perCard
+  .filter(r => raw.cards[r.cardId] != null)
+  .map(r => ({ number: raw.cards[r.cardId], count: r.count }));
+const top = (key, n) => ({ total: raw.boards[key].total, top: rank(counts(key), merges[key]).slice(0, n) });
 const week = (key, n) => ({ from: weeks[key].from, to: weeks[key].to, ...top(key, n) });
 
 // Месечният пост: топ 10 до неделя вечер + място и отзиви седмица по-рано (за стрелките ↑↓ и „+N тази седмица“)
@@ -223,3 +227,7 @@ console.log(`Месечен пост: ${data.monthPost.from} – ${data.monthPos
   `${data.monthPost.total} отзива, +${data.monthPost.weekGain} за седмицата, ${data.monthPost.drivers} шофьори`);
 console.log(`Месец на живо (${data.monthLive.month}): ${data.monthLive.total} отзива, ${data.monthLive.drivers} шофьори` +
   `${data.monthLive.firstWeek ? ' (първа седмица — без сравнение)' : ''}`);
+for (const [car, original] of merges.liveNow) {
+  const n = x => counts('liveNow').filter(r => Number(r.number) === x).reduce((sum, r) => sum + r.count, 0);
+  console.log(`Обединени за ${live.month}: #${original} (${n(original)}) + #${car} (${n(car)}) = ${n(original) + n(car)}`);
+}
