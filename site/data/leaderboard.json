@@ -1,29 +1,29 @@
 {
-  "updatedAt": "2026-12-30T10:42:37.029Z",
+  "updatedAt": "2026-12-30T11:40:59.939Z",
   "week": {
     "from": "2026-12-28",
     "to": "2027-01-03",
-    "total": 68,
+    "total": 69,
     "top": [
       {
-        "car": "#2540",
-        "reviews": 23
+        "car": "#0200",
+        "reviews": 26
       },
       {
-        "car": "#0200",
+        "car": "#2540",
         "reviews": 22
       },
       {
         "car": "#2511",
-        "reviews": 12
+        "reviews": 11
       },
       {
         "car": "#2502",
-        "reviews": 3
+        "reviews": 2
       },
       {
         "car": "#2559",
-        "reviews": 3
+        "reviews": 2
       },
       {
         "car": "#0117",
@@ -151,36 +151,36 @@
   "monthLive": {
     "month": "2026-12",
     "firstWeek": false,
-    "total": 737,
+    "total": 738,
     "drivers": 43,
     "top": [
       {
         "car": "#2540",
-        "reviews": 222,
+        "reviews": 221,
         "rank": 1,
         "weekStartRank": 1,
-        "gain": 24
-      },
-      {
-        "car": "#0200",
-        "reviews": 207,
-        "rank": 2,
-        "weekStartRank": 2,
         "gain": 23
       },
       {
+        "car": "#0200",
+        "reviews": 212,
+        "rank": 2,
+        "weekStartRank": 2,
+        "gain": 28
+      },
+      {
         "car": "#2511",
-        "reviews": 74,
+        "reviews": 73,
         "rank": 3,
         "weekStartRank": 3,
-        "gain": 14
+        "gain": 13
       },
       {
         "car": "#2510",
-        "reviews": 42,
+        "reviews": 41,
         "rank": 4,
         "weekStartRank": 4,
-        "gain": 0
+        "gain": -1
       },
       {
         "car": "#2502",
@@ -228,19 +228,19 @@
   },
   "thisMonth": {
     "month": "2026-12",
-    "total": 735,
+    "total": 736,
     "top": [
       {
         "car": "#2540",
-        "reviews": 222
+        "reviews": 221
       },
       {
         "car": "#0200",
-        "reviews": 207
+        "reviews": 212
       },
       {
         "car": "#2511",
-        "reviews": 74
+        "reviews": 73
       },
       {
         "car": "#2510",
