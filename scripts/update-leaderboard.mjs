@@ -72,6 +72,7 @@ const periods = {
   liveNow: [liveStart, today], liveWeekStart: [liveStart, addDays(monday, -1)],
   thisMonth: [liveStart, today], lastMonth: [`${lastMonthEnd.slice(0, 7)}-01`, lastMonthEnd],
 };
+const lastMonthSpan = { start: sofiaMidnight(periods.lastMonth[0]), end: sofiaMidnight(liveStart) };
 const mergeRules = JSON.parse(await readFile('merged-cars.json', 'utf8'));
 const merges = Object.fromEntries(Object.entries(periods).map(([k, [from, to]]) => [k, mergesFor(mergeRules, from, to)]));
 
@@ -144,18 +145,20 @@ try {
   const queries = {
     ...Object.fromEntries(Object.entries(weeks).map(([k, w]) =>
       [k, `from=${encodeURIComponent(w.start.toISOString())}&to=${encodeURIComponent(w.end.toISOString())}`])),
-    thisMonth: 'interval=thisMonth', lastMonth: 'interval=lastMonth', // за по-старите версии на страницата
     today: 'interval=today', // само за проверка в лога — същото като „Today“ в таблото
   };
   const range = r => `from=${encodeURIComponent(r.start.toISOString())}&to=${encodeURIComponent(r.end.toISOString())}`;
   queries.postNow = range(post.now);
   if (post.prev) queries.postPrev = range(post.prev);
+  // Месеците по софийско време. (interval=thisMonth/lastMonth на Ratestar е по UTC: от 02:00 на 1-во до 02:00 на следващото 1-во.)
+  queries.thisMonth = range(live.now);
+  queries.lastMonth = range(lastMonthSpan);
   queries.liveNow = range(live.now);
   if (live.weekStart) queries.liveWeekStart = range(live.weekStart);
   // Периодите, в които попадат пропуснати часове: общият брой идва от целия период, колите се броят на части
   const spans = {
     week: weeks.week, lastWeek: weeks.lastWeek, postNow: post.now, postPrev: post.prev, liveNow: live.now, liveWeekStart: live.weekStart,
-    thisMonth: live.now, lastMonth: { start: sofiaMidnight(periods.lastMonth[0]), end: sofiaMidnight(liveStart) },
+    thisMonth: live.now, lastMonth: lastMonthSpan,
   };
   const parts = {};
   for (const [key, span] of Object.entries(spans)) {
