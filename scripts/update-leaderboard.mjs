@@ -2,7 +2,7 @@
 // + победителите от миналата) и я записва в site/data/leaderboard.json + дневен архив в site/data/history/.
 import { chromium } from 'playwright';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { mergesFor, rank } from './ranking.mjs';
+import { mergesFor, rank, splitAround } from './ranking.mjs';
 
 const BASE = 'https://www.ratestar.io';
 const TOP_N = 10;
@@ -74,6 +74,11 @@ const periods = {
 };
 const mergeRules = JSON.parse(await readFile('merged-cars.json', 'utf8'));
 const merges = Object.fromEntries(Object.entries(periods).map(([k, [from, to]]) => [k, mergesFor(mergeRules, from, to)]));
+
+// Часове, които не се броят за никого (повтарящи се сканирания без отзиви), виж ignored-hours.json.
+// Ratestar разпределя отзивите според сканиранията, затова броим периода на части: преди и след тези часове.
+const sofiaTime = t => new Date(+sofiaMidnight(t.slice(0, 10)) + (Number(t.slice(11, 13)) * 60 + Number(t.slice(14, 16))) * 60e3);
+const ignored = JSON.parse(await readFile('ignored-hours.json', 'utf8')).map(r => ({ from: sofiaTime(r.from), to: sofiaTime(r.to) }));
 
 const browser = await chromium.launch();
 let raw;
@@ -147,9 +152,21 @@ try {
   if (post.prev) queries.postPrev = range(post.prev);
   queries.liveNow = range(live.now);
   if (live.weekStart) queries.liveWeekStart = range(live.weekStart);
-  raw = await page.evaluate(async ({ accountId, cards, queries }) => {
-    const boards = {};
-    for (const [key, query] of Object.entries(queries)) {
+  // Периодите, в които попадат пропуснати часове: общият брой идва от целия период, колите се броят на части
+  const spans = {
+    week: weeks.week, lastWeek: weeks.lastWeek, postNow: post.now, postPrev: post.prev, liveNow: live.now, liveWeekStart: live.weekStart,
+    thisMonth: live.now, lastMonth: { start: sofiaMidnight(periods.lastMonth[0]), end: sofiaMidnight(liveStart) },
+  };
+  const parts = {};
+  for (const [key, span] of Object.entries(spans)) {
+    const pieces = span && splitAround(span, ignored);
+    if (!pieces || pieces.length === 1 && +pieces[0].start === +span.start && +pieces[0].end === +span.end) continue;
+    parts[key] = pieces.map(range);
+  }
+  raw = await page.evaluate(async ({ accountId, cards, queries, parts }) => {
+    const boards = {}, done = {};
+    const load = async (key, query) => {
+      if (done[query]) return done[query];
       // При претоварване Ratestar връща отзивите, но 0 сканирания и празен списък по коли (с HTTP 200).
       // Тогава опитваме пак; ако не се оправи, спираме, за да останат последните верни данни.
       for (let attempt = 1; ; attempt++) {
@@ -157,13 +174,19 @@ try {
         if (!r.ok) throw new Error(`/api/analytics ${key}: HTTP ${r.status}`);
         const j = await r.json();
         const total = j.reviews?.google?.periodCount ?? 0;
-        if (total < 3 || j.views > 0) { boards[key] = { total, perCard: j.reviewsPerCard ?? [] }; break; }
+        if (total < 3 || j.views > 0) return done[query] = { total, perCard: j.reviewsPerCard ?? [] };
         if (attempt === 4) throw new Error(`/api/analytics ${key}: ${total} отзива, но 0 сканирания: Ratestar е претоварен, оставям старите данни`);
         await new Promise(ok => setTimeout(ok, 15_000));
       }
+    };
+    for (const [key, query] of Object.entries(queries)) boards[key] = await load(key, query);
+    for (const [key, pieces] of Object.entries(parts)) {
+      const sum = {};
+      for (const query of pieces) for (const { cardId, count } of (await load(key, query)).perCard) sum[cardId] = (sum[cardId] ?? 0) + count;
+      boards[key] = { total: boards[key].total, perCard: Object.entries(sum).map(([cardId, count]) => ({ cardId, count })), raw: boards[key].perCard };
     }
     return { cards, boards };
-  }, { accountId, cards, queries });
+  }, { accountId, cards, queries, parts });
 } finally {
   await browser.close();
 }
@@ -237,4 +260,11 @@ console.log(`Месец на живо (${data.monthLive.month}): ${data.monthLiv
 for (const [car, original] of merges.liveNow) {
   const n = x => counts('liveNow').filter(r => Number(r.number) === x).reduce((sum, r) => sum + r.count, 0);
   console.log(`Обединени за ${live.month}: #${original} (${n(original)}) + #${car} (${n(car)}) = ${n(original) + n(car)}`);
+}
+for (const [key, b] of Object.entries(raw.boards)) {
+  if (!b.raw) continue;
+  const before = new Map(b.raw.map(r => [r.cardId, r.count])), after = new Map(b.perCard.map(r => [r.cardId, r.count]));
+  const diff = [...new Set([...before.keys(), ...after.keys()])].map(id => [raw.cards[id] ?? 'без кола', (after.get(id) ?? 0) - (before.get(id) ?? 0)])
+    .filter(([, d]) => d).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1])).slice(0, 12).map(([c, d]) => `${c}: ${d > 0 ? '+' : ''}${d}`);
+  console.log(`Пропуснати часове в „${key}“: ${diff.join(', ') || 'без промяна'}`);
 }

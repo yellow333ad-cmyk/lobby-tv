@@ -24,3 +24,13 @@ export function rank(counts, merges = new Map()) {
   return [...sum].sort((a, b) => b[1] - a[1] || a[0] - b[0])
     .map(([car, reviews]) => ({ car: '#' + String(car).padStart(4, '0'), reviews }));
 }
+
+// Период без пропуснатите часове: { start, end } и [{ from, to }] (Date) → парчетата, които остават (началото е включително, краят е изключителен)
+export function splitAround({ start, end }, ignored) {
+  let pieces = [{ start, end }];
+  for (const { from, to } of ignored) {
+    if (!(from < to)) throw new Error('ignored-hours.json: „from“ трябва да е преди „to“');
+    pieces = pieces.flatMap(p => from >= p.end || to <= p.start ? [p] : [{ start: p.start, end: from }, { start: to, end: p.end }].filter(x => x.start < x.end));
+  }
+  return pieces;
+}
