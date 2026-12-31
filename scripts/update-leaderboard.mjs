@@ -150,10 +150,17 @@ try {
   raw = await page.evaluate(async ({ accountId, cards, queries }) => {
     const boards = {};
     for (const [key, query] of Object.entries(queries)) {
-      const r = await fetch(`/api/analytics?accountId=${accountId}&${query}`);
-      if (!r.ok) throw new Error(`/api/analytics ${key}: HTTP ${r.status}`);
-      const j = await r.json();
-      boards[key] = { total: j.reviews?.google?.periodCount ?? 0, perCard: j.reviewsPerCard ?? [] };
+      // При претоварване Ratestar връща отзивите, но 0 сканирания и празен списък по коли (с HTTP 200).
+      // Тогава опитваме пак; ако не се оправи, спираме, за да останат последните верни данни.
+      for (let attempt = 1; ; attempt++) {
+        const r = await fetch(`/api/analytics?accountId=${accountId}&${query}`);
+        if (!r.ok) throw new Error(`/api/analytics ${key}: HTTP ${r.status}`);
+        const j = await r.json();
+        const total = j.reviews?.google?.periodCount ?? 0;
+        if (total < 3 || j.views > 0) { boards[key] = { total, perCard: j.reviewsPerCard ?? [] }; break; }
+        if (attempt === 4) throw new Error(`/api/analytics ${key}: ${total} отзива, но 0 сканирания: Ratestar е претоварен, оставям старите данни`);
+        await new Promise(ok => setTimeout(ok, 15_000));
+      }
     }
     return { cards, boards };
   }, { accountId, cards, queries });
