@@ -1,36 +1,36 @@
 {
-  "updatedAt": "2026-12-31T14:40:46.071Z",
+  "updatedAt": "2026-12-31T15:09:08.221Z",
   "week": {
     "from": "2026-12-28",
     "to": "2027-01-03",
-    "total": 121,
+    "total": 122,
     "top": [
       {
         "car": "#0200",
-        "reviews": 46
+        "reviews": 56
       },
       {
         "car": "#2540",
-        "reviews": 24
-      },
-      {
-        "car": "#2424",
-        "reviews": 23
+        "reviews": 29
       },
       {
         "car": "#2511",
-        "reviews": 14
+        "reviews": 18
       },
       {
         "car": "#2502",
-        "reviews": 4
+        "reviews": 5
       },
       {
-        "car": "#2513",
+        "car": "#2424",
         "reviews": 3
       },
       {
         "car": "#2559",
+        "reviews": 3
+      },
+      {
+        "car": "#2513",
         "reviews": 2
       },
       {
@@ -151,124 +151,124 @@
   "monthLive": {
     "month": "2026-12",
     "firstWeek": false,
-    "total": 790,
+    "total": 791,
     "drivers": 44,
     "top": [
       {
         "car": "#0200",
-        "reviews": 236,
+        "reviews": 242,
         "rank": 1,
         "weekStartRank": 2,
-        "gain": 52
+        "gain": 58
       },
       {
         "car": "#2540",
-        "reviews": 218,
+        "reviews": 227,
         "rank": 2,
         "weekStartRank": 1,
-        "gain": 20
+        "gain": 29
       },
       {
         "car": "#2511",
-        "reviews": 75,
+        "reviews": 79,
         "rank": 3,
         "weekStartRank": 3,
-        "gain": 15
+        "gain": 19
       },
       {
         "car": "#2510",
-        "reviews": 40,
+        "reviews": 42,
         "rank": 4,
         "weekStartRank": 4,
-        "gain": -2
-      },
-      {
-        "car": "#2424",
-        "reviews": 32,
-        "rank": 5,
-        "weekStartRank": null,
-        "gain": 32
+        "gain": 0
       },
       {
         "car": "#2502",
-        "reviews": 25,
-        "rank": 6,
+        "reviews": 26,
+        "rank": 5,
         "weekStartRank": 5,
-        "gain": 4
+        "gain": 5
       },
       {
         "car": "#2559",
-        "reviews": 6,
-        "rank": 7,
+        "reviews": 7,
+        "rank": 6,
         "weekStartRank": 8,
-        "gain": 2
-      },
-      {
-        "car": "#2009",
-        "reviews": 5,
-        "rank": 8,
-        "weekStartRank": 7,
-        "gain": 1
+        "gain": 3
       },
       {
         "car": "#0246",
         "reviews": 4,
-        "rank": 9,
+        "rank": 7,
         "weekStartRank": 6,
         "gain": -1
       },
       {
-        "car": "#2513",
+        "car": "#2009",
         "reviews": 4,
+        "rank": 8,
+        "weekStartRank": 7,
+        "gain": 0
+      },
+      {
+        "car": "#0154",
+        "reviews": 3,
+        "rank": 9,
+        "weekStartRank": 9,
+        "gain": 1
+      },
+      {
+        "car": "#2424",
+        "reviews": 3,
         "rank": 10,
         "weekStartRank": null,
-        "gain": 4
+        "gain": 3
       }
     ]
   },
   "thisMonth": {
     "month": "2026-12",
-    "total": 788,
+    "total": 791,
     "top": [
       {
         "car": "#0200",
-        "reviews": 236
+        "reviews": 242
       },
       {
         "car": "#2540",
-        "reviews": 218
+        "reviews": 227
       },
       {
         "car": "#2511",
-        "reviews": 75
+        "reviews": 79
       },
       {
         "car": "#2510",
-        "reviews": 38
-      },
-      {
-        "car": "#2424",
-        "reviews": 32
+        "reviews": 42
       },
       {
         "car": "#2502",
-        "reviews": 25
+        "reviews": 26
       },
       {
         "car": "#2559",
-        "reviews": 6
-      },
-      {
-        "car": "#2009",
-        "reviews": 5
+        "reviews": 7
       },
       {
         "car": "#0246",
         "reviews": 4
       },
       {
-        "car": "#2513",
+        "car": "#2009",
         "reviews": 4
+      },
+      {
+        "car": "#0154",
+        "reviews": 3
+      },
+      {
+        "car": "#2424",
+        "reviews": 3
       }
     ]
   },
